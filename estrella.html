@@ -1,0 +1,134 @@
+ <!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>estrella</title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xEDE8D0);
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(2, 2, 0);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+ // ✍️ GridHelper
+
+var axesHelper = new THREE.AxesHelper(50);
+scene.add(axesHelper);
+
+// Espacio para colocar los objetos
+
+///  💫💢🐭🐭 LUCES
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+var luzDireccional = new THREE.DirectionalLight(0xFFFFFF, 2);
+scene.add(luzDireccional);
+luzDireccional.position.set(5, 10, 7);
+luzDireccional.castShadow = true;
+//OBJETOS  ✏️✏️✏️✏️  🪶
+
+//estrella
+
+var geometry1 = new THREE.CylinderGeometry(0.18, 0.18, 0.2, 5);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00});
+var centro = new THREE.Mesh(geometry1, material1);
+scene.add(centro);
+centro.position.set(0, 3.5, 0);
+centro.rotation.x = Math.PI / 2;
+
+
+var geometry1 = new THREE.ConeGeometry(0.1, 0.3, 20);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00, side: THREE.DoubleSide});
+var punta = new THREE.Mesh(geometry1,material1);
+scene.add(punta);
+punta.position.set(0,3.8,0);
+
+var geometry1 = new THREE.ConeGeometry(0.1, 0.3, 20);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00, side: THREE.DoubleSide});
+var punta1 = new THREE.Mesh(geometry1,material1);
+scene.add(punta1);
+punta1.position.set(0.25,3.6,0);
+punta1.rotation.z = -1.26;
+
+var geometry1 = new THREE.ConeGeometry(0.1, 0.3, 20);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00, side: THREE.DoubleSide});
+var punta2 = new THREE.Mesh(geometry1,material1);
+scene.add(punta2);
+punta2.position.set(-0.25,3.6,0);
+punta2.rotation.z = 1.26;
+
+var geometry1 = new THREE.ConeGeometry(0.1, 0.3, 20);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00, side: THREE.DoubleSide});
+var punta3 = new THREE.Mesh(geometry1,material1);
+scene.add(punta3);
+punta3.position.set(0.17,3.3,0);
+punta3.rotation.z =  -2.51;
+
+var geometry1 = new THREE.ConeGeometry(0.1, 0.3, 20);
+var material1 = new THREE.MeshLambertMaterial({color:0xFBFF00, side: THREE.DoubleSide});
+var punta4 = new THREE.Mesh(geometry1,material1);
+scene.add(punta4);
+punta4.position.set(-0.17,3.3,0);
+punta4.rotation.z =  2.51;
+
+
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+    //🪄🪄 Animación - 
+
+
+
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>>

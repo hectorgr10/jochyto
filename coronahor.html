@@ -1,0 +1,164 @@
+ <!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>coronahori  </title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xEDE8D0);
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(2, 2, 0);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+ // ✍️ GridHelper
+
+var axesHelper = new THREE.AxesHelper(50);
+scene.add(axesHelper);
+
+// Espacio para colocar los objetos
+
+///  💫💢🐭🐭 LUCES
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+var luzDireccional = new THREE.DirectionalLight(0xFFFFFF, 2);
+scene.add(luzDireccional);
+luzDireccional.position.set(5, 10, 7);
+luzDireccional.castShadow = true;
+//OBJETOS  ✏️✏️✏️✏️  🪶
+//  BASE 
+var geometryCoronaVerde = new THREE.TorusGeometry(0.3, 0.12, 16, 32);
+var materialCoronaVerde = new THREE.MeshLambertMaterial({ color: 0x0A5C18 });
+var coronaVerde = new THREE.Mesh(geometryCoronaVerde, materialCoronaVerde);
+coronaVerde.rotation.x = Math.PI / 2;
+coronaVerde.position.set(0, 0.9, 0.24);
+scene.add(coronaVerde);
+
+
+var geometryCoronaSecundaria = new THREE.TorusGeometry(0.28, 0.1, 12, 24);
+var materialCoronaSecundaria = new THREE.MeshLambertMaterial({ color: 0x1E7B27 });
+var coronaSecundaria = new THREE.Mesh(geometryCoronaSecundaria, materialCoronaSecundaria);
+coronaSecundaria.rotation.x = Math.PI / 2;
+coronaSecundaria.rotation.y = 0.2;
+coronaSecundaria.position.set(0, 0.93, 0.24);
+scene.add(coronaSecundaria);
+
+
+// BAYAS 
+var materialEsferaRoja = new THREE.MeshLambertMaterial({ color: 0xC41E3A });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var bayaRoja1 = new THREE.Mesh(geometryAdorno, materialEsferaRoja);
+bayaRoja1.position.set(0.26, 1.0, 0.36);
+bayaRoja1.scale.set(0.9, 0.9, 0.9);
+scene.add(bayaRoja1);
+
+var materialEsferaRoja = new THREE.MeshLambertMaterial({ color: 0xC41E3A });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var bayaRoja2 = new THREE.Mesh(geometryAdorno, materialEsferaRoja);
+bayaRoja2.position.set(0.2, 0.99, 0.46);
+bayaRoja2.scale.set(0.7, 0.7, 0.7);
+scene.add(bayaRoja2);
+
+var materialEsferaRoja = new THREE.MeshLambertMaterial({ color: 0xC41E3A });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var bayaRoja3 = new THREE.Mesh(geometryAdorno, materialEsferaRoja);
+bayaRoja3.position.set(0.3, 0.98, 0.26);
+bayaRoja3.scale.set(0.8, 0.8, 0.8);
+scene.add(bayaRoja3);
+
+var materialEsferaRoja = new THREE.MeshLambertMaterial({ color: 0xC41E3A });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var bayaRoja4 = new THREE.Mesh(geometryAdorno, materialEsferaRoja);
+bayaRoja4.position.set(-0.24, 1.0, 0.09);
+bayaRoja4.scale.set(0.85, 0.85, 0.85);
+scene.add(bayaRoja4);
+
+var materialEsferaRoja = new THREE.MeshLambertMaterial({ color: 0xC41E3A });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var bayaRoja5 = new THREE.Mesh(geometryAdorno, materialEsferaRoja);
+bayaRoja5.position.set(-0.18, 0.99, 0.02);
+bayaRoja5.scale.set(0.75, 0.75, 0.75);
+scene.add(bayaRoja5);
+
+
+// ADORNOS DORADOS 
+var materialEsferaDorada = new THREE.MeshLambertMaterial({ color: 0xFFD700 });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var adornoDorado1 = new THREE.Mesh(geometryAdorno, materialEsferaDorada);
+adornoDorado1.position.set(0.12, 1.01, 0.5);
+adornoDorado1.scale.set(1.1, 1.1, 1.1);
+scene.add(adornoDorado1);
+
+var materialEsferaDorada = new THREE.MeshLambertMaterial({ color: 0xFFD700 });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var adornoDorado2 = new THREE.Mesh(geometryAdorno, materialEsferaDorada);
+adornoDorado2.position.set(-0.28, 1.0, 0.34);
+adornoDorado2.scale.set(1.0, 1.0, 1.0);
+scene.add(adornoDorado2);
+
+var materialEsferaDorada = new THREE.MeshLambertMaterial({ color: 0xFFD700 });
+var geometryAdorno = new THREE.SphereGeometry(0.05, 12, 12);
+var adornoDorado3 = new THREE.Mesh(geometryAdorno, materialEsferaDorada);
+adornoDorado3.position.set(0.0, 1.0, -0.06);
+adornoDorado3.scale.set(1.05, 1.05, 1.05);
+scene.add(adornoDorado3);
+
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+    //🪄🪄 Animación - 
+
+
+
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>>

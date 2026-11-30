@@ -1,0 +1,162 @@
+ <!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>copo  </title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xEDE8D0);
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(2, 2, 0);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+ // ✍️ GridHelper
+
+var axesHelper = new THREE.AxesHelper(50);
+scene.add(axesHelper);
+
+// Espacio para colocar los objetos
+
+///  💫💢🐭🐭 LUCES
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+var luzDireccional = new THREE.DirectionalLight(0xFFFFFF, 2);
+scene.add(luzDireccional);
+luzDireccional.position.set(5, 10, 7);
+luzDireccional.castShadow = true;
+//OBJETOS  ✏️✏️✏️✏️  🪶
+
+// CENTRO 
+
+var geoOval = new THREE.SphereGeometry(1, 16, 16);
+var matCopo = new THREE.MeshLambertMaterial({ color: 0xE0F7FA });
+
+var centroCopo = new THREE.Mesh(geoOval, matCopo);
+centroCopo.position.set(0, 0, 0);
+centroCopo.scale.set(0.25, 0.25, 0.08);
+
+// BRAZOS PRINCIPALES 
+
+var brazoH = new THREE.Mesh(geoOval, matCopo);
+brazoH.position.set(0, 0, 0);
+brazoH.scale.set(1.1, 0.18, 0.05); // Ancho aumentado
+
+var brazoV = new THREE.Mesh(geoOval, matCopo);
+brazoV.position.set(0, 0, 0);
+brazoV.scale.set(0.18, 1.1, 0.05); // Ancho aumentado
+
+var brazoD1 = new THREE.Mesh(geoOval, matCopo);
+brazoD1.position.set(0, 0, 0);
+brazoD1.scale.set(1.1, 0.18, 0.05); // Ancho aumentado
+brazoD1.rotation.z = Math.PI / 4;
+
+var brazoD2 = new THREE.Mesh(geoOval, matCopo);
+brazoD2.position.set(0, 0, 0);
+brazoD2.scale.set(1.1, 0.18, 0.05); // Ancho aumentado
+brazoD2.rotation.z = -Math.PI / 4;
+
+// RAMIFICACIONES EN LAS PUNTAS
+var ramaSupIzq = new THREE.Mesh(geoOval, matCopo);
+ramaSupIzq.position.set(-0.7, 0.7, 0);
+ramaSupIzq.scale.set(0.2, 0.06, 0.05);
+ramaSupIzq.rotation.z = Math.PI / 4;
+
+var ramaSupDer = new THREE.Mesh(geoOval, matCopo);
+ramaSupDer.position.set(0.7, 0.7, 0);
+ramaSupDer.scale.set(0.2, 0.06, 0.05);
+ramaSupDer.rotation.z = -Math.PI / 4;
+
+var ramaInfIzq = new THREE.Mesh(geoOval, matCopo);
+ramaInfIzq.position.set(-0.7, -0.7, 0);
+ramaInfIzq.scale.set(0.2, 0.06, 0.05);
+ramaInfIzq.rotation.z = -Math.PI / 4;
+
+var ramaInfDer = new THREE.Mesh(geoOval, matCopo);
+ramaInfDer.position.set(0.7, -0.7, 0);
+ramaInfDer.scale.set(0.2, 0.06, 0.05);
+ramaInfDer.rotation.z = Math.PI / 4;
+
+// HILO 
+
+var geoHilo = new THREE.CylinderGeometry(0.02, 0.02, 1.2, 8);
+var matHilo = new THREE.MeshLambertMaterial({ color: 0xB0BEC5 });
+var hiloColgante = new THREE.Mesh(geoHilo, matHilo);
+hiloColgante.position.set(0, 1.6, 0);
+
+
+var copoNieve = new THREE.Group();
+copoNieve.add(
+    centroCopo,
+    brazoH,
+    brazoV,
+    brazoD1,
+    brazoD2,
+    ramaSupIzq,
+    ramaSupDer,
+    ramaInfIzq,
+    ramaInfDer,
+    hiloColgante
+);
+
+copoNieve.position.set(0, 2, 0);
+scene.add(copoNieve);
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+    //🪄🪄 Animación - 
+
+
+
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>>

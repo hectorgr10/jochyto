@@ -1,0 +1,141 @@
+ <!DOCTYPE html> 
+<html lang="en"> 
+<head> 
+    <title>regalo2  </title>
+</head>
+<body>
+    
+<canvas id="myCanvas">
+    <!--El elemento HTML canvas se puede utilizar para dibujar gráficos a través de 
+        secuencias de comandos (por lo general JavaScript ).-->
+</canvas>
+
+<!-- Aquí va todo el código de three.js -->
+<!-- script type="importmap" importa las librerías necesarias para three.js-->
+<script type="importmap"> 
+    {
+        "imports":{
+            "three": "./js/three.module.js",
+            "three/OrbitControls": "./js/OrbitControls.js" 
+        }
+}
+</script>
+<script type="module"> 
+//🗃️🗃️ Mandar llamar a la librería
+    import * as THREE from 'three'; 
+    import {OrbitControls} from 'three/OrbitControls';
+    console.log(OrbitControls);
+    import {RoundedBoxGeometry} from "./js/RoundedBoxGeometry.js"
+
+//🕹️🕹️ Renderer - Realiza una conexión entre el código y el canvas
+    var renderer = new THREE.WebGLRenderer({
+    canvas: document.getElementById('myCanvas'), antialias: true,
+    });
+    renderer.setPixelRatio(window.decivePixelRatio);
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setClearColor(0xEDE8D0);
+
+// 🎬 Creando nueva escena - Es el espacio donde se colocan los objetos
+    var scene = new THREE.Scene();
+
+//🎥🎥 Agregar una cámara de perspectiva
+    var camera = new THREE.PerspectiveCamera(70,window.innerWidth / window.innerHeight,0.1,2000
+      );
+    scene.add(camera);
+
+    //Settings de la cámara
+    camera.position.set(2, 2, 0);
+
+    // Añadiendo los OrbitControls
+    var controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+
+ // ✍️ GridHelper
+
+var axesHelper = new THREE.AxesHelper(50);
+scene.add(axesHelper);
+
+// Espacio para colocar los objetos
+
+///  💫💢🐭🐭 LUCES
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+
+var luzDireccional = new THREE.DirectionalLight(0xFFFFFF, 2);
+scene.add(luzDireccional);
+luzDireccional.position.set(5, 10, 7);
+luzDireccional.castShadow = true;
+//OBJETOS  ✏️✏️✏️✏️  🪶
+
+// Caja 
+var geoCajaVerde = new THREE.BoxGeometry(1.4, 1.0, 1.4);
+var matCajaVerde = new THREE.MeshLambertMaterial({ color: 0x2E7D32 });
+var cajaVerde = new THREE.Mesh(geoCajaVerde, matCajaVerde);
+cajaVerde.position.set(0, 0.5, 0);
+
+// Cinta horizonta
+var geoCintaVerdeH = new THREE.BoxGeometry(1.44, 1.02, 0.22);
+var matCintaRoja = new THREE.MeshLambertMaterial({ color: 0xD32F2F });
+var cintaVerdeH = new THREE.Mesh(geoCintaVerdeH, matCintaRoja);
+cintaVerdeH.position.set(0, 0.5, 0);
+
+// Cinta transversa
+var geoCintaVerdeV = new THREE.BoxGeometry(0.22, 1.02, 1.44);
+var cintaVerdeV = new THREE.Mesh(geoCintaVerdeV, matCintaRoja);
+cintaVerdeV.position.set(0, 0.5, 0);
+
+// Nudo 
+var geoNudoRojo = new THREE.SphereGeometry(0.16, 16, 16);
+var nudoRojo = new THREE.Mesh(geoNudoRojo, matCintaRoja);
+nudoRojo.position.set(0, 1.05, 0);
+nudoRojo.scale.set(1.1, 0.8, 1.1);
+
+// Oreja 
+var geoOrejaRojo1 = new THREE.ConeGeometry(0.28, 0.6, 16);
+var orejaRojo1 = new THREE.Mesh(geoOrejaRojo1, matCintaRoja);
+orejaRojo1.position.set(-0.3, 1.15, 0);
+orejaRojo1.scale.set(0.6, 1.0, 0.4);
+orejaRojo1.rotation.z = Math.PI / 2.5;
+
+var geoOrejaRojo2 = new THREE.ConeGeometry(0.28, 0.6, 16);
+var orejaRojo2 = new THREE.Mesh(geoOrejaRojo2, matCintaRoja);
+orejaRojo2.position.set(0.3, 1.15, 0);
+orejaRojo2.scale.set(0.6, 1.0, 0.4);
+orejaRojo2.rotation.z = -Math.PI / 2.5;
+
+var geoOrejaRojo3 = new THREE.ConeGeometry(0.28, 0.6, 16);
+var orejaRojo3 = new THREE.Mesh(geoOrejaRojo3, matCintaRoja);
+orejaRojo3.position.set(0, 1.15, 0.3);
+orejaRojo3.scale.set(0.4, 1.0, 0.6);
+orejaRojo3.rotation.x = -Math.PI / 2.5;
+
+var geoOrejaRojo4 = new THREE.ConeGeometry(0.28, 0.6, 16);
+var orejaRojo4 = new THREE.Mesh(geoOrejaRojo4, matCintaRoja);
+orejaRojo4.position.set(0, 1.15, -0.3);
+orejaRojo4.scale.set(0.4, 1.0, 0.6);
+orejaRojo4.rotation.x = Math.PI / 2.5;
+
+var regaloVerde = new THREE.Group();
+regaloVerde.add( cajaVerde,cintaVerdeH,cintaVerdeV, nudoRojo, orejaRojo1, orejaRojo2, orejaRojo3, orejaRojo4);
+
+regaloVerde.position.set(0, 0, 0);
+scene.add(regaloVerde);
+//🎰🎰Rendering y animación
+    requestAnimationFrame(render);
+    function render() {
+    //🪄🪄 Animación - 
+
+
+
+
+
+    //🎮🎮Actualización del OrbitControls para generar la suavidad de movimiento
+    controls.update();
+    //Llamado para renderizar y volver a llamar a la misma función (render)
+    renderer.render(scene, camera);
+    requestAnimationFrame(render);
+    }
+</script>
+</body>
+</html>>
